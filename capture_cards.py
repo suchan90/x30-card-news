@@ -2,8 +2,8 @@ from playwright.sync_api import sync_playwright
 import os
 
 OUTPUT_DIR = r"C:\Users\user\Desktop\cowork\claude class\get in\x30"
-HTML_PATH = os.path.join(OUTPUT_DIR, "card-news-seoul-june.html")
-URL = "file:///" + HTML_PATH.replace("\\", "/")
+HTML_PATH = os.path.join(OUTPUT_DIR, "card-news-tax-account.html")
+URL = "http://localhost:7788/card-news-tax-account.html"
 
 CARD_WIDTH  = 1080
 CARD_HEIGHT = 1350
