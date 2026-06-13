@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>X30 — Seoul in June · Card News</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+/* ──────────────────────────────
+   DESIGN SYSTEM TOKENS
+   Source: design-system.md v2
+────────────────────────────── */
+:root {
+  --ink:          #1A1A1A;
+  --chalk:        #F4F2EE;
+  --terra:        #C17F5A;
+  --terra-l:      #E8C9AF;
+  --sage:         #5B8C72;
+  --sage-l:       #C3DDD0;
+  --cream:        #FAF6F0;
+  --stone:        #8C8070;
+  --white:        #FFFFFF;
+
+  --f-display: 'Playfair Display', Georgia, serif;
+  --f-sans:    'Inter', 'Apple SD Gothic Neo', sans-serif;
+}
+
+/* ──────────────────────────────
+   RESET + BODY
+────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #0c0c0c;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  padding: 48px;
+  font-family: var(--f-sans);
+}
+
+.deck-label {
+  font-family: var(--f-sans);
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #383838;
+  width: 1080px;
+  margin-bottom: -38px;
+}
+
+/* ──────────────────────────────
+   SLIDE BASE
+────────────────────────────── */
+.slide {
+  width: 1080px;
+  height: 1350px;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* ──────────────────────────────
+   SHARED COMPONENTS
+────────────────────────────── */
+
+/* Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--terra);
+  color: var(--white);
+  font-family: var(--f-sans);
+  font-size: 22px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.badge-white {
+  background: var(--white);
+  color: var(--terra);
+}
+
+/* Label tag */
+.tag {
+  display: inline-block;
+  padding: 10px 24px;
+  border-radius: 100px;
+  background: var(--sage-l);
+  color: var(--sage);
+  font-family: var(--f-sans);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.tag-terra { background: var(--terra-l); color: var(--terra); }
+.tag-ghost { background: rgba(255,255,255,.12); color: rgba(255,255,255,.75); }
+
+/* Divider */
+.div-line {
+  width: 40px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--terra);
+  flex-shrink: 0;
+}
+.div-line-light { background: rgba(255,255,255,.35); }
+.div-line-sage  { background: var(--sage); }
+
+/* Handle */
+.handle {
+  font-family: var(--f-sans);
+  font-size: 20px;
+  color: var(--stone);
+  letter-spacing: .03em;
+}
+.handle-light { color: rgba(255,255,255,.35); }
+
+/* Info chips */
+.chips { display: flex; gap: 12px; flex-wrap: wrap; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: 10px;
+  font-family: var(--f-sans);
+  font-size: 20px;
+  font-weight: 500;
+}
+.chip-dark { background: rgba(26,26,26,.07); color: var(--stone); }
+.chip-night {
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.12);
+  color: rgba(255,255,255,.65);
+}
+.chip-sage { background: rgba(91,140,114,.12); color: var(--sage); }
+
+
+/* ══════════════════════════════════════════════════════
+   CARD 1 — 6월 인트로 (COVER)
+══════════════════════════════════════════════════════ */
+.c1 { background: var(--ink); }
+
+/* CSS Art — Seoul night panorama */
+.c1-sky {
+  position: absolute; inset: 0;
+  background: linear-gradient(195deg, #06111E 0%, #0E2035 40%, #1A2E48 70%, #2A3820 100%);
+}
+
+/* Moon */
+.c1-moon {
+  position: absolute;
+  top: 148px; right: 190px;
+  width: 190px; height: 190px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 36%, #FFFAE8, #EED880 55%, #C8AA48);
+  box-shadow: 0 0 70px 24px rgba(238,216,128,.18), 0 0 140px 70px rgba(238,216,128,.07);
+}
+/* Moon craters */
+.c1-moon::before {
+  content: '';
+  position: absolute;
+  top: 30%; left: 55%;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: rgba(180,148,50,.3);
+}
+.c1-moon::after {
+  content: '';
+  position: absolute;
+  top: 58%; left: 20%;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: rgba(180,148,50,.25);
+}
+
+/* Stars */
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,.8);
+}
+
+/* N Seoul Tower */
+.c1-tower-base {
+  position: absolute;
+  bottom: 360px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px; height: 48px;
+  background: #0D1B2A;
+  border-radius: 4px 4px 0 0;
+}
+.c1-tower-shaft {
+  position: absolute;
+  bottom: 408px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px; height: 190px;
+  background: linear-gradient(180deg, #D4A840 0%, #B89030 100%);
+  box-shadow: 0 0 22px 7px rgba(212,168,64,.32);
+}
+.c1-tower-top {
+  position: absolute;
+  bottom: 596px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: #F0D460;
+  box-shadow: 0 0 22px 8px rgba(240,212,96,.55);
+}
+
+/* City silhouette */
+.c1-bldg {
+  position: absolute;
+  bottom: 360px;
+  background: #0D1B2A;
+  border-radius: 2px 2px 0 0;
+}
+
+/* Han River */
+.c1-river {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 360px;
+  background: linear-gradient(180deg, #152A46 0%, #0A1C30 100%);
+}
+.c1-river-glow {
+  position: absolute;
+  top: 60px; left: 50%;
+  transform: translateX(-50%);
+  width: 140px; height: 220px;
+  background: linear-gradient(180deg, rgba(238,216,128,.28) 0%, transparent 100%);
+  border-radius: 70px;
+  filter: blur(14px);
+}
+.c1-river-glow2 {
+  position: absolute;
+  top: 80px; left: 30%;
+  width: 80px; height: 140px;
+  background: linear-gradient(180deg, rgba(128,192,240,.15) 0%, transparent 100%);
+  border-radius: 40px;
+  filter: blur(10px);
+}
+
+/* Text overlay */
+.c1-text {
+  position: relative; z-index: 10;
+  padding: 80px;
+  display: flex; flex-direction: column;
+  height: 100%;
+}
+.c1-eyebrow {
+  font-family: var(--f-sans);
+  font-size: 20px; font-weight: 600;
+  color: rgba(255,255,255,.42);
+  letter-spacing: .18em; text-transform: uppercase;
+}
+.c1-pills {
+  display: flex; gap: 12px; margin-top: 22px;
+}
+.c1-pill {
+  padding: 9px 20px; border-radius: 100px;
+  border: 1.5px solid rgba(255,255,255,.18);
+  font-family: var(--f-sans);
+  font-size: 19px; color: rgba(255,255,255,.65);
+}
+.c1-spacer { flex: 1; }
+.c1-title {
+  font-family: var(--f-display);
+  font-size: 112px; font-weight: 700;
+  color: var(--white);
+  line-height: .88; letter-spacing: -.03em;
+}
+.c1-title em { font-style: italic; color: #EED880; }
+.c1-sub {
+  font-family: var(--f-sans);
+  font-size: 28px; font-weight: 400;
+  color: rgba(255,255,255,.6);
+  line-height: 1.62; margin-top: 30px;
+  max-width: 580px;
+}
+.c1-bottom {
+  display: flex; justify-content: space-between;
+  align-items: flex-end; margin-top: 52px;
+}
+.c1-swipe {
+  font-family: var(--f-sans);
+  font-size: 18px;
+  color: rgba(255,255,255,.22);
+  letter-spacing: .06em;
+}
+
+
+/* ══════════════════════════════════════════════════════
+   CARD 2 — 한강 드론라이트쇼 (야간)
+══════════════════════════════════════════════════════ */
+.c2 { background: #070D18; }
+
+/* Visual zone (full-bleed art, no padding) */
+.c2-visual {
+  height: 640px;
+  position: relative; overflow: hidden;
+  flex-shrink: 0;
+}
+.c2-sky {
+  position: absolute; inset: 0;
+  background: linear-gradient(185deg, #040A14 0%, #081525 55%, #112035 100%);
+}
+
+/* Drone dots */
+.drone {
+  position: absolute;
+  border-radius: 50%;
+}
+
+/* Horizon silhouette */
+.c2-horizon {
+  position: absolute;
+  bottom: 220px; left: 0; right: 0;
+  height: 56px;
+  background: #070F1C;
+}
+/* Window lights on buildings */
+.c2-win {
+  position: absolute;
+  border-radius: 1px;
+  background: rgba(255,220,120,.6);
+}
+
+/* Han River water */
+.c2-water {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 220px;
+  background: linear-gradient(180deg, #0A1928 0%, #050F1A 100%);
+}
+.c2-refl {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(14px);
+  opacity: .55;
+}
+
+/* Badge overlay on visual */
+.c2-badge-row {
+  position: absolute;
+  top: 80px; left: 80px;
+  display: flex; align-items: center; gap: 16px;
+  z-index: 20;
+}
+
+/* Text content below visual */
+.c2-body {
+  padding: 48px 80px 80px;
+  display: flex; flex-direction: column;
+  gap: 24px; flex: 1;
+}
+.c2-eyebrow {
+  font-family: var(--f-sans);
+  font-size: 19px; font-weight: 600;
+  color: rgba(238,200,100,.75);
+  letter-spacing: .13em; text-transform: uppercase;
+}
+.c2-title {
+  font-family: var(--f-display);
+  font-size: 78px; font-weight: 700;
+  color: var(--white);
+  line-height: .96; letter-spacing: -.025em;
+}
+.c2-title em { font-style: italic; color: #EED880; }
+.c2-copy {
+  font-family: var(--f-sans);
+  font-size: 27px; font-weight: 400;
+  color: rgba(255,255,255,.62);
+  line-height: 1.65;
+}
+.c2-bottom {
+  display: flex; justify-content: space-between;
+  align-items: center; margin-top: auto;
+}
+.c2-page {
+  font-family: var(--f-sans);
+  font-size: 18px;
+  color: rgba(255,255,255,.22);
+  letter-spacing: .06em;
+}
+
+
+/* ══════════════════════════════════════════════════════
+   CARD 3 — 한강 3종 축제
+══════════════════════════════════════════════════════ */
+.c3 {
+  background: var(--cream);
+  display: flex; flex-direction: column;
+  padding: 80px; gap: 0;
+}
+.c3-top {
+  display: flex; align-items: center;
+  gap: 16px; margin-bottom: 18px;
+}
+.c3-heading {
+  font-family: var(--f-display);
+  font-size: 68px; font-weight: 700;
+  color: var(--ink);
+  line-height: .96; letter-spacing: -.02em;
+}
+.c3-sub {
+  font-family: var(--f-sans);
+  font-size: 24px;
+  color: var(--stone);
+  margin-top: 12px; margin-bottom: 48px;
+  line-height: 1.5;
+}
+
+/* Three tiles */
+.c3-tiles {
+  display: flex; flex-direction: column;
+  gap: 24px; flex: 1;
+}
+.tile {
+  display: flex; gap: 28px;
+  padding: 34px 36px;
+  border-radius: 20px;
+  align-items: flex-start;
+}
+.tile-a { background: var(--sage-l); }
+.tile-b { background: var(--terra-l); }
+.tile-c { background: rgba(26,26,26,.06); }
+
+.tile-icon {
+  width: 86px; height: 86px;
+  border-radius: 18px;
+  display: flex; align-items: center;
+  justify-content: center;
+  font-size: 42px; flex-shrink: 0;
+}
+.ti-a { background: var(--sage); }
+.ti-b { background: var(--terra); }
+.ti-c { background: var(--ink); }
+
+.tile-loc {
+  font-family: var(--f-sans);
+  font-size: 17px; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--stone); margin-bottom: 5px;
+}
+.tile-name {
+  font-family: var(--f-display);
+  font-size: 38px; font-weight: 700;
+  color: var(--ink); line-height: 1.0;
+  margin-bottom: 8px;
+}
+.tile-desc {
+  font-family: var(--f-sans);
+  font-size: 21px; color: rgba(26,26,26,.6);
+  line-height: 1.5;
+}
+.tile-date {
+  display: inline-block;
+  margin-top: 10px;
+  font-family: var(--f-sans);
+  font-size: 19px; font-weight: 700;
+  color: var(--terra);
+}
+
+.c3-bottom {
+  display: flex; justify-content: space-between;
+  align-items: center; margin-top: 36px;
+}
+.c3-page {
+  font-family: var(--f-sans);
+  font-size: 18px;
+  color: var(--stone); letter-spacing: .06em;
+}
+
+
+/* ══════════════════════════════════════════════════════
+   CARD 4 — 서울국제정원박람회
+══════════════════════════════════════════════════════ */
+.c4 {
+  background: var(--cream);
+  display: flex; flex-direction: column;
+}
+
+/* CSS Garden Art */
+.c4-garden {
+  height: 620px;
+  position: relative; overflow: hidden;
+  flex-shrink: 0;
+  background: linear-gradient(168deg, #1E4A2A 0%, #3A7848 22%, #5C9E68 50%, #8FCA90 75%, #C4E8B8 100%);
+}
+.c4-sun-haze {
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 560px; height: 560px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,242,160,.38) 0%, transparent 65%);
+}
+/* Large petals */
+.petal {
+  position: absolute;
+  border-radius: 50%;
+}
+.stem {
+  position: absolute;
+  background: #25592E;
+  border-radius: 3px;
+}
+.f-center {
+  position: absolute;
+  border-radius: 50%;
+}
+
+/* Ground */
+.c4-ground {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 72px;
+  background: linear-gradient(180deg, #2E5C36 0%, #1E3C24 100%);
+}
+
+/* Badge overlay on garden */
+.c4-badge-row {
+  position: absolute;
+  top: 80px; left: 80px;
+  display: flex; align-items: center; gap: 16px;
+  z-index: 20;
+}
+
+/* Text content */
+.c4-content {
+  padding: 48px 80px 80px;
+  display: flex; flex-direction: column;
+  gap: 22px; flex: 1;
+}
+.c4-eyebrow {
+  font-family: var(--f-sans);
+  font-size: 19px; font-weight: 600;
+  color: var(--sage);
+  letter-spacing: .12em; text-transform: uppercase;
+}
+.c4-title {
+  font-family: var(--f-display);
+  font-size: 72px; font-weight: 700;
+  color: var(--ink);
+  line-height: .96; letter-spacing: -.02em;
+}
+.c4-copy {
+  font-family: var(--f-sans);
+  font-size: 26px; font-weight: 400;
+  color: rgba(26,26,26,.68);
+  line-height: 1.65; flex: 1;
+}
+.c4-tags {
+  display: flex; gap: 12px; flex-wrap: wrap;
+}
+.c4-tag {
+  display: flex; align-items: center; gap: 8px;
+  padding: 11px 22px; border-radius: 100px;
+  background: rgba(91,140,114,.12);
+  border: 1.5px solid rgba(91,140,114,.25);
+  font-family: var(--f-sans);
+  font-size: 20px; font-weight: 500;
+  color: var(--sage);
+}
+.c4-bottom {
+  display: flex; justify-content: space-between;
+  align-items: center;
+}
+.c4-page {
+  font-family: var(--f-sans);
+  font-size: 18px;
+  color: var(--stone); letter-spacing: .06em;
+}
+
+
+/* ══════════════════════════════════════════════════════
+   CARD 5 — CTA (June Ending Soon)
+══════════════════════════════════════════════════════ */
+.c5 {
+  background: var(--terra);
+  display: flex; flex-direction: column;
+  padding: 80px;
+}
+
+/* Decorative large circle behind text */
+.c5-deco-circle {
+  position: absolute;
+  top: -200px; right: -200px;
+  width: 700px; height: 700px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.06);
+  pointer-events: none;
+}
+.c5-deco-circle2 {
+  position: absolute;
+  bottom: -100px; left: -100px;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: rgba(26,26,26,.08);
+  pointer-events: none;
+}
+
+.c5-top {
+  display: flex; justify-content: space-between;
+  align-items: flex-start;
+  position: relative; z-index: 2;
+}
+.c5-season {
+  font-family: var(--f-sans);
+  font-size: 19px; font-weight: 600;
+  color: rgba(255,255,255,.42);
+  letter-spacing: .15em; text-transform: uppercase;
+}
+.c5-logo {
+  width: 68px; height: 68px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.28);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--f-sans);
+  font-size: 17px; font-weight: 700;
+  color: rgba(255,255,255,.55);
+  letter-spacing: -.02em;
+}
+
+.c5-title {
+  font-family: var(--f-display);
+  font-size: 96px; font-weight: 700;
+  color: var(--white);
+  line-height: .88; letter-spacing: -.03em;
+  margin: 52px 0 24px;
+  position: relative; z-index: 2;
+}
+.c5-title em { font-style: italic; color: #F0D890; }
+.c5-sub {
+  font-family: var(--f-sans);
+  font-size: 27px; font-weight: 400;
+  color: rgba(255,255,255,.62);
+  line-height: 1.6; margin-bottom: 52px;
+  position: relative; z-index: 2;
+}
+
+/* Event checklist */
+.c5-list {
+  display: flex; flex-direction: column;
+  flex: 1;
+  position: relative; z-index: 2;
+}
+.c5-item {
+  display: flex; gap: 24px;
+  align-items: flex-start;
+  padding: 28px 0;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+.c5-item:last-child { border-bottom: none; }
+
+.c5-date {
+  font-family: var(--f-sans);
+  font-size: 17px; font-weight: 700;
+  color: rgba(255,255,255,.42);
+  min-width: 68px; padding-top: 7px;
+  letter-spacing: .03em;
+}
+.c5-item-inner { flex: 1; }
+.c5-name {
+  font-family: var(--f-display);
+  font-size: 38px; font-weight: 700;
+  color: var(--white); line-height: 1.0;
+}
+.c5-desc {
+  font-family: var(--f-sans);
+  font-size: 21px;
+  color: rgba(255,255,255,.52);
+  margin-top: 6px; line-height: 1.45;
+}
+.c5-badge-tag {
+  display: inline-block;
+  padding: 4px 14px; border-radius: 100px;
+  background: rgba(255,255,255,.14);
+  font-family: var(--f-sans);
+  font-size: 17px; font-weight: 600;
+  color: rgba(255,255,255,.78);
+  margin-top: 8px;
+}
+
+.c5-cta-row {
+  display: flex; justify-content: space-between;
+  align-items: center;
+  margin-top: 48px;
+  position: relative; z-index: 2;
+}
+.c5-cta-left {}
+.c5-join-note {
+  font-family: var(--f-sans);
+  font-size: 21px;
+  color: rgba(255,255,255,.55);
+  margin-bottom: 16px;
+}
+.c5-btn {
+  display: inline-flex; align-items: center;
+  gap: 12px;
+  padding: 24px 52px; border-radius: 100px;
+  background: var(--white);
+  color: var(--terra);
+  font-family: var(--f-sans);
+  font-size: 26px; font-weight: 700;
+  text-decoration: none;
+  letter-spacing: -.01em;
+}
+.c5-btn::after { content: ' →'; }
+
+</style>
+</head>
+<body>
+
+
+<!-- ══════════════════════════════════════════════════════
+     CARD 1 — 6월 인트로 (Cover)
+══════════════════════════════════════════════════════ -->
+<p class="deck-label">01 — 6월 인트로 (Cover)</p>
+<div class="slide c1">
+
+  <!-- ── CSS Art: Seoul Night ── -->
+  <div class="c1-sky"></div>
+
+  <!-- Stars -->
+  <div class="star" style="width:3px;height:3px;top:7%;left:8%;opacity:.95"></div>
+  <div class="star" style="width:2px;height:2px;top:11%;left:18%;opacity:.7"></div>
+  <div class="star" style="width:4px;height:4px;top:5%;left:34%;opacity:.85"></div>
+  <div class="star" style="width:2px;height:2px;top:14%;left:47%;opacity:.6"></div>
+  <div class="star" style="width:3px;height:3px;top:9%;left:63%;opacity:.8"></div>
+  <div class="star" style="width:2px;height:2px;top:18%;left:78%;opacity:.55"></div>
+  <div class="star" style="width:3px;height:3px;top:6%;left:90%;opacity:.9"></div>
+  <div class="star" style="width:2px;height:2px;top:22%;left:25%;opacity:.65"></div>
+  <div class="star" style="width:2px;height:2px;top:16%;left:56%;opacity:.5"></div>
+  <div class="star" style="width:4px;height:4px;top:3%;left:72%;opacity:.8"></div>
+  <div class="star" style="width:2px;height:2px;top:24%;left:88%;opacity:.6"></div>
+  <div class="star" style="width:2px;height:2px;top:27%;left:42%;opacity:.45"></div>
+
+  <!-- Moon -->
+  <div class="c1-moon"></div>
+
+  <!-- City buildings -->
+  <div class="c1-bldg" style="width:72px;height:135px;left:3%"></div>
+  <div class="c1-bldg" style="width:48px;height:95px;left:9.5%"></div>
+  <div class="c1-bldg" style="width:65px;height:175px;left:14%"></div>
+  <div class="c1-bldg" style="width:40px;height:82px;left:20.5%"></div>
+  <div class="c1-bldg" style="width:95px;height:195px;left:24%"></div>
+  <div class="c1-bldg" style="width:58px;height:115px;left:33%"></div>
+  <div class="c1-bldg" style="width:44px;height:88px;left:39.5%"></div>
+  <!-- Gap for tower: ~47–53% -->
+  <div class="c1-bldg" style="width:85px;height:155px;left:55%"></div>
+  <div class="c1-bldg" style="width:52px;height:98px;left:63.5%"></div>
+  <div class="c1-bldg" style="width:72px;height:168px;left:68.5%"></div>
+  <div class="c1-bldg" style="width:58px;height:105px;left:76%"></div>
+  <div class="c1-bldg" style="width:88px;height:185px;left:81.5%"></div>
+  <div class="c1-bldg" style="width:50px;height:92px;left:90%"></div>
+  <div class="c1-bldg" style="width:62px;height:142px;left:95%"></div>
+
+  <!-- N Seoul Tower -->
+  <div class="c1-tower-base"></div>
+  <div class="c1-tower-shaft"></div>
+  <div class="c1-tower-top"></div>
+
+  <!-- Han River -->
+  <div class="c1-river">
+    <div class="c1-river-glow"></div>
+    <div class="c1-river-glow2"></div>
+  </div>
+
+  <!-- Text Overlay -->
+  <div class="c1-text">
+    <div>
+      <p class="c1-eyebrow">X30 · Seoul Guide · June 2026</p>
+      <div class="c1-pills">
+        <div class="c1-pill">5 Picks</div>
+        <div class="c1-pill">Free &amp; Paid</div>
+        <div class="c1-pill">ESL Friendly</div>
+      </div>
+    </div>
+
+    <div class="c1-spacer"></div>
+
+    <div>
+      <h1 class="c1-title">Seoul<br><em>in June</em></h1>
+      <p class="c1-sub">Five things to do this month — before the heat, before the crowds, before it's all over.</p>
+    </div>
+
+    <div class="c1-bottom">
+      <div class="handle handle-light">@x30.korea</div>
+      <div class="c1-swipe">swipe →</div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     CARD 2 — 한강 드론라이트쇼 (야간)
+══════════════════════════════════════════════════════ -->
+<p class="deck-label">02 — 한강 드론라이트쇼 (야간)</p>
+<div class="slide c2" style="display:flex;flex-direction:column;">
+
+  <!-- Visual zone -->
+  <div class="c2-visual">
+    <div class="c2-sky"></div>
+
+    <!-- Badge overlay -->
+    <div class="c2-badge-row">
+      <div class="badge">01</div>
+      <div class="tag tag-ghost">Hangang · Night</div>
+    </div>
+
+    <!-- Drone constellation — warm orange -->
+    <div class="drone" style="width:15px;height:15px;background:#F0A050;box-shadow:0 0 18px 7px rgba(240,160,80,.65);top:108px;left:195px"></div>
+    <div class="drone" style="width:10px;height:10px;background:#F0A050;box-shadow:0 0 12px 4px rgba(240,160,80,.5);top:148px;left:272px"></div>
+    <div class="drone" style="width:17px;height:17px;background:#F0C050;box-shadow:0 0 22px 9px rgba(240,192,80,.68);top:86px;left:390px"></div>
+    <div class="drone" style="width:12px;height:12px;background:#F0A050;box-shadow:0 0 14px 5px rgba(240,160,80,.52);top:138px;left:508px"></div>
+    <div class="drone" style="width:19px;height:19px;background:#FFD060;box-shadow:0 0 26px 11px rgba(255,208,96,.72);top:68px;left:632px"></div>
+    <div class="drone" style="width:11px;height:11px;background:#F0A050;box-shadow:0 0 13px 5px rgba(240,160,80,.48);top:172px;left:720px"></div>
+    <div class="drone" style="width:15px;height:15px;background:#F0C050;box-shadow:0 0 18px 7px rgba(240,192,80,.62);top:105px;left:842px"></div>
+    <div class="drone" style="width:9px;height:9px;background:#FFD060;box-shadow:0 0 11px 4px rgba(255,208,96,.52);top:194px;left:944px"></div>
+
+    <!-- Blue drones -->
+    <div class="drone" style="width:13px;height:13px;background:#80C0F0;box-shadow:0 0 16px 6px rgba(128,192,240,.58);top:215px;left:145px"></div>
+    <div class="drone" style="width:17px;height:17px;background:#60A8E8;box-shadow:0 0 22px 9px rgba(96,168,232,.62);top:245px;left:338px"></div>
+    <div class="drone" style="width:11px;height:11px;background:#80C0F0;box-shadow:0 0 13px 5px rgba(128,192,240,.48);top:272px;left:475px"></div>
+    <div class="drone" style="width:15px;height:15px;background:#60A8E8;box-shadow:0 0 18px 7px rgba(96,168,232,.57);top:232px;left:595px"></div>
+    <div class="drone" style="width:19px;height:19px;background:#80C0F0;box-shadow:0 0 24px 10px rgba(128,192,240,.67);top:196px;left:774px"></div>
+    <div class="drone" style="width:11px;height:11px;background:#60A8E8;box-shadow:0 0 13px 5px rgba(96,168,232,.52);top:304px;left:896px"></div>
+
+    <!-- White accent drones -->
+    <div class="drone" style="width:8px;height:8px;background:#FFF;box-shadow:0 0 12px 5px rgba(255,255,255,.52);top:315px;left:255px"></div>
+    <div class="drone" style="width:7px;height:7px;background:#FFF;box-shadow:0 0 10px 4px rgba(255,255,255,.45);top:344px;left:452px"></div>
+    <div class="drone" style="width:8px;height:8px;background:#FFF;box-shadow:0 0 12px 5px rgba(255,255,255,.52);top:282px;left:672px"></div>
+    <div class="drone" style="width:7px;height:7px;background:#FFF;box-shadow:0 0 10px 4px rgba(255,255,255,.42);top:354px;left:836px"></div>
+
+    <!-- Second tier drones (lower) -->
+    <div class="drone" style="width:11px;height:11px;background:#F0A050;box-shadow:0 0 14px 5px rgba(240,160,80,.52);top:385px;left:118px"></div>
+    <div class="drone" style="width:15px;height:15px;background:#FFD060;box-shadow:0 0 19px 8px rgba(255,208,96,.62);top:415px;left:238px"></div>
+    <div class="drone" style="width:11px;height:11px;background:#80C0F0;box-shadow:0 0 13px 5px rgba(128,192,240,.52);top:394px;left:374px"></div>
+    <div class="drone" style="width:17px;height:17px;background:#F0C050;box-shadow:0 0 22px 9px rgba(240,192,80,.62);top:374px;left:534px"></div>
+    <div class="drone" style="width:11px;height:11px;background:#60A8E8;box-shadow:0 0 13px 5px rgba(96,168,232,.52);top:424px;left:694px"></div>
+    <div class="drone" style="width:15px;height:15px;background:#FFD060;box-shadow:0 0 19px 8px rgba(255,208,96,.58);top:385px;left:864px"></div>
+    <div class="drone" style="width:9px;height:9px;background:#FFF;box-shadow:0 0 11px 4px rgba(255,255,255,.42);top:442px;left:982px"></div>
+
+    <!-- City silhouette -->
+    <div class="c2-horizon"></div>
+    <!-- Building window lights -->
+    <div class="c2-win" style="width:6px;height:4px;top:256px;left:80px;opacity:.8"></div>
+    <div class="c2-win" style="width:4px;height:4px;top:268px;left:96px;opacity:.5"></div>
+    <div class="c2-win" style="width:6px;height:4px;top:244px;left:185px;opacity:.7"></div>
+    <div class="c2-win" style="width:4px;height:4px;top:258px;left:194px;opacity:.4"></div>
+    <div class="c2-win" style="width:6px;height:4px;top:250px;left:920px;opacity:.75"></div>
+    <div class="c2-win" style="width:4px;height:4px;top:263px;left:935px;opacity:.45"></div>
+    <div class="c2-win" style="width:6px;height:4px;top:245px;left:1020px;opacity:.65"></div>
+
+    <!-- Water -->
+    <div class="c2-water">
+      <div class="c2-refl" style="width:180px;height:130px;background:rgba(240,192,80,.35);top:22px;left:50%;transform:translateX(-50%)"></div>
+      <div class="c2-refl" style="width:90px;height:90px;background:rgba(128,192,240,.2);top:30px;left:24%"></div>
+      <div class="c2-refl" style="width:75px;height:75px;background:rgba(96,168,232,.2);top:35px;left:68%"></div>
+      <div class="c2-refl" style="width:50px;height:50px;background:rgba(255,208,96,.18);top:50px;left:38%"></div>
+    </div>
+  </div><!-- /c2-visual -->
+
+  <!-- Text Content -->
+  <div class="c2-body">
+    <p class="c2-eyebrow">Drone Light Show</p>
+    <h2 class="c2-title">100 Drones.<br>One <em>River.</em></h2>
+    <div class="div-line div-line-light" style="background:rgba(238,200,96,.55)"></div>
+    <p class="c2-copy">Every summer night, drones paint pictures in the Seoul sky above the Han River. No ticket. Just find a good spot on the riverbank and look up.</p>
+    <div class="chips">
+      <div class="chip chip-night">📍 뚝섬 Hangang Park</div>
+      <div class="chip chip-night">🗓 Jun 12 – 28</div>
+      <div class="chip chip-night">🆓 Free entry</div>
+      <div class="chip chip-night">🌙 After sunset</div>
+    </div>
+    <div class="c2-bottom">
+      <div class="handle handle-light">@x30.korea</div>
+      <div class="c2-page">01 / 05</div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     CARD 3 — 한강 3종 축제
+══════════════════════════════════════════════════════ -->
+<p class="deck-label">03 — 한강 3종 축제 (잠수교 · 뚝섬 · 잠실)</p>
+<div class="slide c3">
+
+  <div class="c3-top">
+    <div class="badge">02</div>
+    <div class="tag">Hangang · June</div>
+  </div>
+
+  <h2 class="c3-heading">Three Ways<br>to Do Hangang</h2>
+  <p class="c3-sub">One river. Three different vibes. All free.</p>
+
+  <div class="c3-tiles">
+
+    <!-- 잠수교 -->
+    <div class="tile tile-a">
+      <div class="tile-icon ti-a">🌉</div>
+      <div>
+        <p class="tile-loc">잠수교 · Jamsu Bridge</p>
+        <p class="tile-name">Walk Across<br>the River</p>
+        <p class="tile-desc">Cars disappear on weekends. The bridge becomes a walking path — bikes, people, the wind.</p>
+        <span class="tile-date">Every weekend · Free</span>
+      </div>
+    </div>
+
+    <!-- 뚝섬 -->
+    <div class="tile tile-b">
+      <div class="tile-icon ti-b">⚽</div>
+      <div>
+        <p class="tile-loc">뚝섬 · Ttukseom</p>
+        <p class="tile-name">World Cup<br>Pop-Up Zone</p>
+        <p class="tile-desc">Giant screens. Cheering zones. Korean street food. Korea plays Jun 19 &amp; 25 — be here.</p>
+        <span class="tile-date">Jun 12–28 · Free</span>
+      </div>
+    </div>
+
+    <!-- 잠실 -->
+    <div class="tile tile-c">
+      <div class="tile-icon ti-c">🎵</div>
+      <div>
+        <p class="tile-loc">잠실 · Jamsil</p>
+        <p class="tile-name">Riverside<br>Summer Vibes</p>
+        <p class="tile-desc">Traditional music at Banpo on Jun 19. Bring a mat. Sit. Let the music find you.</p>
+        <span class="tile-date">Jun 19 · Banpo · Free</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="c3-bottom">
+    <div class="handle">@x30.korea</div>
+    <div class="c3-page">02 / 05</div>
+  </div>
+
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     CARD 4 — 서울국제정원박람회 (꽃)
+══════════════════════════════════════════════════════ -->
+<p class="deck-label">04 — 서울국제정원박람회 (꽃)</p>
+<div class="slide c4">
+
+  <!-- CSS Garden Art -->
+  <div class="c4-garden">
+    <div class="c4-sun-haze"></div>
+
+    <!-- Flower 1 — Pink rose (left) -->
+    <div style="position:absolute;left:72px;bottom:88px;">
+      <div class="stem" style="width:13px;height:230px;left:50%;transform:translateX(-50%);bottom:0;position:absolute;"></div>
+      <div class="petal" style="width:115px;height:115px;background:#E83878;opacity:.88;position:absolute;top:-162px;left:-52px;"></div>
+      <div class="petal" style="width:115px;height:115px;background:#E83878;opacity:.82;position:absolute;top:-205px;left:8px;transform:rotate(45deg);"></div>
+      <div class="petal" style="width:115px;height:115px;background:#C01858;opacity:.85;position:absolute;top:-162px;left:72px;transform:rotate(90deg);"></div>
+      <div class="petal" style="width:115px;height:115px;background:#C01858;opacity:.78;position:absolute;top:-119px;left:8px;transform:rotate(135deg);"></div>
+      <div class="f-center" style="width:62px;height:62px;background:#FFD060;position:absolute;top:-152px;left:18px;box-shadow:0 0 22px rgba(255,208,96,.55);"></div>
+    </div>
+
+    <!-- Flower 2 — Orange sunflower (center-left) -->
+    <div style="position:absolute;left:340px;bottom:54px;">
+      <div class="stem" style="width:15px;height:290px;left:50%;transform:translateX(-50%);bottom:0;position:absolute;"></div>
+      <div class="petal" style="width:134px;height:134px;background:#FF8C38;opacity:.9;position:absolute;top:-194px;left:-62px;"></div>
+      <div class="petal" style="width:134px;height:134px;background:#FF8C38;opacity:.84;position:absolute;top:-248px;left:4px;transform:rotate(45deg);"></div>
+      <div class="petal" style="width:134px;height:134px;background:#E06820;opacity:.87;position:absolute;top:-194px;left:80px;transform:rotate(90deg);"></div>
+      <div class="petal" style="width:134px;height:134px;background:#E06820;opacity:.78;position:absolute;top:-140px;left:4px;transform:rotate(135deg);"></div>
+      <div class="f-center" style="width:75px;height:75px;background:#FFF060;position:absolute;top:-178px;left:8px;box-shadow:0 0 28px rgba(255,240,96,.65);"></div>
+    </div>
+
+    <!-- Flower 3 — Purple (center-right) -->
+    <div style="position:absolute;left:655px;bottom:74px;">
+      <div class="stem" style="width:12px;height:205px;left:50%;transform:translateX(-50%);bottom:0;position:absolute;"></div>
+      <div class="petal" style="width:105px;height:105px;background:#9848E0;opacity:.9;position:absolute;top:-144px;left:-48px;"></div>
+      <div class="petal" style="width:105px;height:105px;background:#9848E0;opacity:.83;position:absolute;top:-182px;left:8px;transform:rotate(45deg);"></div>
+      <div class="petal" style="width:105px;height:105px;background:#7030C0;opacity:.86;position:absolute;top:-144px;left:64px;transform:rotate(90deg);"></div>
+      <div class="petal" style="width:105px;height:105px;background:#7030C0;opacity:.78;position:absolute;top:-106px;left:8px;transform:rotate(135deg);"></div>
+      <div class="f-center" style="width:58px;height:58px;background:#FFE060;position:absolute;top:-135px;left:16px;box-shadow:0 0 18px rgba(255,224,96,.55);"></div>
+    </div>
+
+    <!-- Flower 4 — Green daisy (right) -->
+    <div style="position:absolute;left:906px;bottom:65px;">
+      <div class="stem" style="width:10px;height:165px;left:50%;transform:translateX(-50%);bottom:0;position:absolute;"></div>
+      <div class="petal" style="width:84px;height:84px;background:#48C878;opacity:.9;position:absolute;top:-114px;left:-38px;"></div>
+      <div class="petal" style="width:84px;height:84px;background:#48C878;opacity:.84;position:absolute;top:-146px;left:7px;transform:rotate(45deg);"></div>
+      <div class="petal" style="width:84px;height:84px;background:#28A850;opacity:.87;position:absolute;top:-114px;left:52px;transform:rotate(90deg);"></div>
+      <div class="petal" style="width:84px;height:84px;background:#28A850;opacity:.78;position:absolute;top:-82px;left:7px;transform:rotate(135deg);"></div>
+      <div class="f-center" style="width:48px;height:48px;background:#FFD060;position:absolute;top:-106px;left:10px;box-shadow:0 0 16px rgba(255,208,96,.55);"></div>
+    </div>
+
+    <!-- Accent small blooms -->
+    <div class="petal" style="width:48px;height:48px;background:#FFB0D0;opacity:.75;top:188px;left:224px;"></div>
+    <div class="petal" style="width:38px;height:38px;background:#FFCCE0;opacity:.65;top:228px;left:248px;"></div>
+    <div class="petal" style="width:42px;height:42px;background:#FFC8E0;opacity:.7;top:154px;left:528px;"></div>
+    <div class="petal" style="width:44px;height:44px;background:#B8E8A0;opacity:.72;top:194px;left:808px;"></div>
+    <div class="petal" style="width:34px;height:34px;background:#FFD0A0;opacity:.68;top:240px;left:980px;"></div>
+
+    <!-- Butterfly CSS -->
+    <div style="position:absolute;top:118px;left:524px;transform:rotate(-18deg);opacity:.78;">
+      <div style="width:42px;height:30px;background:#FFD060;border-radius:50% 50% 0 50%;"></div>
+      <div style="width:32px;height:22px;background:#FFA040;border-radius:50% 0 50% 50%;margin-top:-4px;margin-left:14px;"></div>
+    </div>
+    <div style="position:absolute;top:148px;left:824px;transform:rotate(12deg);opacity:.7;">
+      <div style="width:34px;height:24px;background:#F090D0;border-radius:50% 50% 0 50%;"></div>
+      <div style="width:26px;height:18px;background:#E060B0;border-radius:50% 0 50% 50%;margin-top:-3px;margin-left:12px;"></div>
+    </div>
+
+    <!-- Ground -->
+    <div class="c4-ground"></div>
+    <!-- Ground mini flowers -->
+    <div class="petal" style="width:28px;height:28px;background:#FFB0D0;opacity:.82;position:absolute;bottom:38px;left:188px;"></div>
+    <div class="petal" style="width:22px;height:22px;background:#E8A0C0;opacity:.72;position:absolute;bottom:48px;left:388px;"></div>
+    <div class="petal" style="width:26px;height:26px;background:#FFB0D0;opacity:.8;position:absolute;bottom:34px;left:600px;"></div>
+    <div class="petal" style="width:20px;height:20px;background:#B8E8A0;opacity:.78;position:absolute;bottom:44px;left:808px;"></div>
+    <div class="petal" style="width:24px;height:24px;background:#FFD0A0;opacity:.75;position:absolute;bottom:40px;left:990px;"></div>
+
+    <!-- Badge overlay -->
+    <div class="c4-badge-row">
+      <div class="badge">03</div>
+      <div class="tag tag-terra">서울숲 · Until Oct</div>
+    </div>
+  </div>
+
+  <!-- Text Content -->
+  <div class="c4-content">
+    <div>
+      <p class="c4-eyebrow">2026 Seoul International Garden Show</p>
+      <div class="div-line div-line-sage" style="margin-top:10px;"></div>
+    </div>
+    <h2 class="c4-title">A Garden the<br>Size of a Park</h2>
+    <p class="c4-copy">서울숲 becomes a living gallery. International designers, blooming installations, and pathways that change every week. English guide available — just walk in.</p>
+    <div class="c4-tags">
+      <div class="c4-tag">📍 서울숲 · Seoulsup</div>
+      <div class="c4-tag">🚇 서울숲역 Exit 4</div>
+      <div class="c4-tag">🗓 Until Oct 27</div>
+      <div class="c4-tag">🌏 English guide ✓</div>
+    </div>
+    <div class="c4-bottom">
+      <div class="handle">@x30.korea</div>
+      <div class="c4-page">03 / 05</div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     CARD 5 — CTA (June Ending Soon)
+══════════════════════════════════════════════════════ -->
+<p class="deck-label">05 — 6월 안에 끝나는 행사 CTA</p>
+<div class="slide c5">
+
+  <!-- Decorative circles -->
+  <div class="c5-deco-circle"></div>
+  <div class="c5-deco-circle2"></div>
+
+  <div class="c5-top">
+    <p class="c5-season">Seoul · June 2026</p>
+    <div class="c5-logo">X30</div>
+  </div>
+
+  <h2 class="c5-title">June<br><em>ends</em><br>soon.</h2>
+  <p class="c5-sub">These events close before July. Don't leave them for "next time."</p>
+
+  <!-- Checklist -->
+  <div class="c5-list">
+
+    <div class="c5-item">
+      <p class="c5-date">Jun 19</p>
+      <div class="c5-item-inner">
+        <p class="c5-name">Seoul Gugak Festival</p>
+        <p class="c5-desc">Traditional Korean music at Banpo Hangang Park. Free. One night only — 13:00 to 22:00.</p>
+        <span class="c5-badge-tag">🆓 Free · Outdoor</span>
+      </div>
+    </div>
+
+    <div class="c5-item">
+      <p class="c5-date">Jun 27</p>
+      <div class="c5-item-inner">
+        <p class="c5-name">Namsan Summer Festival</p>
+        <p class="c5-desc">Walk the mountain, hear live music, watch the city below. Namsan, all day from 9am.</p>
+        <span class="c5-badge-tag">🎵 Concert free · Walk 5,000₩</span>
+      </div>
+    </div>
+
+    <div class="c5-item">
+      <p class="c5-date">Jun 28</p>
+      <div class="c5-item-inner">
+        <p class="c5-name">World Cup Pop-Up Closes</p>
+        <p class="c5-desc">Last day at 뚝섬 Hangang. Korea plays South Africa Jun 25 — then it's all over.</p>
+        <span class="c5-badge-tag">⚽ Ttukseom · Free</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="c5-cta-row">
+    <div class="c5-cta-left">
+      <p class="c5-join-note">Save 30%. Experience 100%.</p>
+      <a class="c5-btn" href="#">Join X30</a>
+    </div>
+    <div class="handle handle-light">@x30.korea</div>
+  </div>
+
+</div>
+
+</body>
+</html>
